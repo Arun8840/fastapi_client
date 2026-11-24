@@ -28,36 +28,24 @@ export default function SlidingWindow() {
 
   const maxSumOfWindow = (numbers: number[], size: number) => {
     let windowSum = 0
-    debugger
     for (let i = 0;i < size;i++) {
-      debugger
       windowSum += numbers[i]
-      debugger
     }
 
     let maxSum = windowSum
-    debugger
     let bestStart = 0
-    debugger
     const steps: Step[] = [{ start: 0, end: size - 1, sum: windowSum }]
 
-    debugger
     for (let i = size;i < numbers.length;i++) {
-      debugger
       console.log(numbers[i], numbers[i - size])
-      debugger
       windowSum += numbers[i] - numbers[i - size]
-      debugger
 
       if (windowSum > maxSum) {
-        debugger
         maxSum = windowSum
         bestStart = i - size + 1
-        debugger
       }
 
       steps.push({ start: i - size + 1, end: i, sum: windowSum })
-      debugger
     }
 
     return { maxSum, bestStart, steps }
@@ -68,6 +56,7 @@ export default function SlidingWindow() {
 
     setResult(maxSumOfWindow(parsedNums, k))
   }
+
 
   return (
     <Card>
