@@ -7,15 +7,16 @@ import {
   LayoutDashboard,
   ListTodo,
   LogOut,
-  LucideIcon,
+  type LucideIcon,
   MessagesSquare,
+  Origami,
   ShieldCheck,
   Sparkles,
   UsersRound,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -39,10 +40,9 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 import { toast } from "@/components/ui/toast";
+import logo from "@/public/logoipsum-361.svg";
 import { useAuthMutations } from "@/service/mutations";
 import { useCurrentUser } from "@/service/query";
-import logo from "@/public/logoipsum-361.svg"
-import Image from "next/image";
 import Avvatars from "../ui/use-avatars";
 
 type NavItem = {
@@ -65,6 +65,7 @@ const menuGroups: NavGroup[] = [
       { title: "Overview", href: "/dashboard", icon: LayoutDashboard },
       { title: "Chats", href: "/chats", icon: MessagesSquare },
       { title: "Tasks", href: "/tasks", icon: ListTodo },
+      { title: "Applications", href: "/applications", icon: Origami },
     ],
   },
   {
@@ -85,8 +86,6 @@ const menuGroups: NavGroup[] = [
     ],
   },
 ];
-
-
 
 export default function AppSidebar() {
   const pathname = usePathname();
@@ -124,7 +123,13 @@ export default function AppSidebar() {
               render={<Link href="/dashboard" />}
             >
               <div className="size-10 grid place-items-center">
-                <Image src={logo} width={200} height={200} alt="Logo" className="size-full" />
+                <Image
+                  src={logo}
+                  width={200}
+                  height={200}
+                  alt="Logo"
+                  className="size-full"
+                />
               </div>
               <span className="grid flex-1 text-left leading-tight">
                 <span className="truncate font-heading font-semibold">
@@ -137,9 +142,9 @@ export default function AppSidebar() {
       </SidebarHeader>
 
       <SidebarContent>
-        {
-          menuGroups?.map((grp, grpIdx) => {
-            return <SidebarGroup key={`${grp?.id}_${grpIdx}`}>
+        {menuGroups?.map((grp, grpIdx) => {
+          return (
+            <SidebarGroup key={`${grp?.id}_${grpIdx}`}>
               <SidebarGroupLabel>{grp?.label}</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
@@ -158,10 +163,8 @@ export default function AppSidebar() {
                 </SidebarMenu>
               </SidebarGroupContent>
             </SidebarGroup>
-          })
-        }
-
-
+          );
+        })}
       </SidebarContent>
 
       <SidebarFooter>
@@ -169,7 +172,7 @@ export default function AppSidebar() {
           <SidebarMenuItem>
             <DropdownMenu>
               <DropdownMenuTrigger render={<SidebarMenuButton size="lg" />}>
-                <Avvatars value={email ?? "_"} type='shape' />
+                <Avvatars value={email ?? "_"} type="shape" />
                 <span className="grid flex-1 text-left leading-tight">
                   <span className="truncate font-medium">
                     {email ?? "Loading..."}

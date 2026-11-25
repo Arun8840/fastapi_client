@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, DM_Sans, Outfit } from "next/font/google";
+import { DM_Sans, Geist, Geist_Mono, Outfit } from "next/font/google";
 import "./globals.css";
-import { cn } from "@/lib/utils";
-import { ThemeProvider } from "@/providers/theme-provider";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Toaster } from "@/components/ui/toast";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
 import TanstackQueryProvider from "@/providers/query-client-provider";
-import { NuqsAdapter } from 'nuqs/adapters/next/app'
+import { ThemeProvider } from "@/providers/theme-provider";
 
-const outfitHeading = Outfit({ subsets: ['latin'], variable: '--font-outfit' });
+const outfitHeading = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 
-const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans' });
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,7 +31,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, dmSans.variable, outfitHeading.variable)}
+      className={cn(
+        "h-full",
+        "antialiased",
+        geistSans.variable,
+        geistMono.variable,
+        dmSans.variable,
+        outfitHeading.variable,
+      )}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
@@ -42,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             disableTransitionOnChange
           >
             <NuqsAdapter>
-              {children}
+              <TooltipProvider>{children}</TooltipProvider>
             </NuqsAdapter>
             <Toaster />
           </ThemeProvider>
