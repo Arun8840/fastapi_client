@@ -10,7 +10,9 @@ export default function ApplicationDesignRoot({ appId }: { appId: string }) {
             <ApplicationHeader />
             <Separator />
             <PagesRoot appId={appId} />
+            <Separator />
             <WorkflowRoot appId={appId} />
+            <Separator />
             <TableRoot />
         </section>
     );

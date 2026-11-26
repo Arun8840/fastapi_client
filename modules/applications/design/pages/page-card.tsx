@@ -8,7 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import type { PageResponse } from "@/types";
-import { DiagramFlowVertical } from "lucide-react";
+import { DiagramFlowVertical, Layers } from "lucide-react";
 
 const getLastUpdated = (value: string) => {
   return new Date(value).toLocaleDateString("en-US", {
@@ -28,7 +28,7 @@ export default function PageCard({
       <CardHeader className="pb-2">
         <CardTitle className="flex items-center gap-3">
           <Button variant={"secondary"} size={"icon-lg"} type="button">
-            <DiagramFlowVertical className="text-primary" />
+            <Layers />
           </Button>
           <span className="min-w-0 flex-1 truncate text-base font-semibold">
             {page.title}

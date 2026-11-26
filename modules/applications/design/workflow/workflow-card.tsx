@@ -29,7 +29,7 @@ export default function WorkflowCard({
       <CardHeader className="pb-2">
         <CardTitle className="flex items-center gap-3">
           <Button variant={"secondary"} size={"icon-lg"} type="button">
-            <DiagramFlowVertical className="text-primary" />
+            <DiagramFlowVertical />
           </Button>
           <span className="min-w-0 flex-1 truncate text-base font-semibold">
             {workflow.title}
