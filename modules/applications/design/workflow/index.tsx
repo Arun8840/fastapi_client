@@ -16,7 +16,7 @@ const gridClassName =
 const skeletonIds = ["1", "2", "3"];
 
 export default function WorkflowRoot({ appId }: { appId: string }) {
-  const { isOpen, setValue, close } = useDrawerState();
+  const { isOpen, close } = useDrawerState("create-workflow");
   const { data, isLoading, isError, error } = useGetWorkflows(appId);
   const workflows = data?.data || [];
 

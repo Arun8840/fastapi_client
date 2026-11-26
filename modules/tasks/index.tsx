@@ -37,7 +37,7 @@ export function KanbanSkeleton() {
 }
 export default function TaskPageRoot() {
   const { data, isLoading, isError, error } = useGetTasks()
-  const { open, isOpen, close } = useDrawerState()
+  const { open, isOpen, close } = useDrawerState("create-task")
   const tasks = data?.data || []
   const isEmpty = Array.isArray(tasks) && tasks.length === 0
   const newTaskOrder = tasks?.length + 1
@@ -69,7 +69,7 @@ export default function TaskPageRoot() {
         </div>
 
         {/* create task button */}
-        <Button disabled={isLoading} size={"lg"} type='button' onClick={() => open("task")}>
+        <Button disabled={isLoading} size={"lg"} type='button' onClick={() => open()}>
           <Plus /> Create Task
         </Button>
       </div>

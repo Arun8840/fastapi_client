@@ -8,7 +8,6 @@ import {
     Plus,
     Search,
 } from "lucide-react";
-import React, { useState, useTransition } from "react";
 
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
@@ -123,9 +122,7 @@ const statusOptions = [
 const typeOptions = ["all", "pages", "workflows", "tables"];
 
 export default function ApplicationHeader() {
-    const { open: openCreateWorkflow } = useDrawerState();
-    const { open: openCreatePage } = useDrawerState();
-
+    const { open } = useDrawerState();
 
     return (
         <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -155,7 +152,10 @@ export default function ApplicationHeader() {
                     options={typeOptions}
                     onValueChange={(e) => console.log(e)}
                 />
-                <Action onCreateWorkflow={() => openCreateWorkflow("workflow")} onCreatePage={() => openCreatePage("page")} />
+                <Action
+                    onCreateWorkflow={() => open("create-workflow")}
+                    onCreatePage={() => open("create-page")}
+                />
             </div>
         </header>
     );

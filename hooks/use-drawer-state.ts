@@ -1,21 +1,22 @@
-"use client"
+"use client";
 
-import { parseAsString, useQueryState } from "nuqs"
+import { parseAsString, useQueryState } from "nuqs";
 
+/**
+ * All drawers share the `drawer` query param. Pass a name when more than one
+ * drawer can be mounted at once so only the matching drawer opens.
+ */
+export const useDrawerState = (name?: string) => {
+  const [value, setValue] = useQueryState("drawer", parseAsString);
 
-export const useDrawerState = () => {
-  const [value, setValue] = useQueryState("drawer", parseAsString)
-
-  // open("create") -> ?drawer=create
-  // open("edit-123") -> ?drawer=edit-123
-  const open = (nextValue: string = "true") => setValue(nextValue)
-  const close = () => setValue(null) // removes the param from the URL
+  const open = (nextValue: string = name ?? "true") => setValue(nextValue);
+  const close = () => setValue(null);
 
   return {
-    value,                 // the string passed to open(), or null
-    isOpen: value !== null,
+    value,
+    isOpen: name ? value === name : value !== null,
     open,
     close,
     setValue,
-  }
-}
+  };
+};

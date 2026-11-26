@@ -17,7 +17,7 @@ const gridClassName =
 const skeletonIds = ["1", "2", "3"];
 
 export default function PagesRoot({ appId }: { appId: string }) {
-    const { isOpen, close } = useDrawerState();
+    const { isOpen, close } = useDrawerState("create-page");
     const { data, isLoading, isError, error } = useGetPages(appId);
     const pages = data?.data || [];
 

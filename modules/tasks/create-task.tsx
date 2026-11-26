@@ -17,7 +17,6 @@ import { Spinner } from "@/components/ui/spinner";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useDrawerState } from "@/hooks/use-drawer-state";
 import { CreateTaskInputType, CreateTaskSchema } from "./schema.task";
 
 const toastHandler = (type: "success" | "error", message: string) => {
