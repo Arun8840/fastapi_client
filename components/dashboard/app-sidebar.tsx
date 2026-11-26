@@ -154,8 +154,10 @@ export default function AppSidebar() {
                         isActive={isActive(href)}
                         tooltip={title}
                         render={<Link href={href} />}
+                        data-active={isActive(href)}
+                        className="group/button"
                       >
-                        <Icon />
+                        <Icon className="stroke-muted-foreground group-data-[active=true]/button:stroke-primary group-data-[active=true]/button:fill-primary/70" />
                         <span>{title}</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
