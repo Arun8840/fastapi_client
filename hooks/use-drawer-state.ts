@@ -1,25 +1,21 @@
 "use client"
 
-import { parseAsBoolean, useQueryState } from "nuqs"
+import { parseAsString, useQueryState } from "nuqs"
 
-interface CreateProjectModalProps {
-  value: string
-}
-export const useDrawerState = ({
-  value = "create",
-}: CreateProjectModalProps) => {
-  const [isOpen, setIsOpen] = useQueryState(
-    value,
-    parseAsBoolean.withDefault(false),
-  )
 
-  const open = () => setIsOpen(true)
-  const close = () => setIsOpen(false)
+export const useDrawerState = () => {
+  const [value, setValue] = useQueryState("drawer", parseAsString)
+
+  // open("create") -> ?drawer=create
+  // open("edit-123") -> ?drawer=edit-123
+  const open = (nextValue: string = "true") => setValue(nextValue)
+  const close = () => setValue(null) // removes the param from the URL
 
   return {
-    isOpen,
+    value,                 // the string passed to open(), or null
+    isOpen: value !== null,
     open,
     close,
-    setIsOpen,
+    setValue,
   }
 }

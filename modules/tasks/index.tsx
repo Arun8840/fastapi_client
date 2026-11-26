@@ -37,9 +37,7 @@ export function KanbanSkeleton() {
 }
 export default function TaskPageRoot() {
   const { data, isLoading, isError, error } = useGetTasks()
-  const { open, isOpen, setIsOpen } = useDrawerState({
-    value: "create-task"
-  })
+  const { open, isOpen, close } = useDrawerState()
   const tasks = data?.data || []
   const isEmpty = Array.isArray(tasks) && tasks.length === 0
   const newTaskOrder = tasks?.length + 1
@@ -56,8 +54,8 @@ export default function TaskPageRoot() {
   return (
     <div className="flex flex-1 flex-col gap-6 p-4">
 
-      <ModalDrawer setOpen={setIsOpen} open={isOpen} title='Add a task' description='Create a new task'>
-        <CreateTask newOrder={newTaskOrder} />
+      <ModalDrawer setOpen={(o) => !o && close()} open={isOpen} title='Add a task' description='Create a new task'>
+        <CreateTask newOrder={newTaskOrder} close={close} />
       </ModalDrawer>
 
       <div className='flex justify-between'>
@@ -71,7 +69,7 @@ export default function TaskPageRoot() {
         </div>
 
         {/* create task button */}
-        <Button disabled={isLoading} size={"lg"} type='button' onClick={open}>
+        <Button disabled={isLoading} size={"lg"} type='button' onClick={() => open("task")}>
           <Plus /> Create Task
         </Button>
       </div>

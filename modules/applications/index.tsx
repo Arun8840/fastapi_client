@@ -17,9 +17,7 @@ export default function ApplicationsRoot() {
 
   const applications = data?.data || [];
 
-  const { isOpen, open, setIsOpen, close } = useDrawerState({
-    value: "create-app",
-  });
+  const { isOpen, open, close } = useDrawerState();
 
   const renderCards = applications.map((app) => (
     <ApplicationCard app={app} key={app.id} />
@@ -32,7 +30,7 @@ export default function ApplicationsRoot() {
     <section className="p-4">
       <ModalDrawer
         open={isOpen}
-        setOpen={setIsOpen}
+        setOpen={(o) => !o && close()}
         title="Application"
         description="Create a new application"
       >
@@ -44,7 +42,7 @@ export default function ApplicationsRoot() {
         <div className="p-2 rounded-md flex justify-between items-center">
           <h1 className="font-medium text-lg">Applications</h1>
 
-          <Button onClick={open} type="button" size={"lg"}>
+          <Button onClick={() => open("app")} type="button" size={"lg"}>
             <Plus /> Create Application
           </Button>
         </div>
