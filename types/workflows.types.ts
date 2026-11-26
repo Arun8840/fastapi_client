@@ -11,6 +11,6 @@ export interface WorkflowResponse {
 export interface CreateWorkflowDTO {
   title: string;
   description?: string;
-  status?: string;
+  status?: "draft" | "published";
   app_id: string;
 }

@@ -4,7 +4,7 @@ import { workflowKeys } from "../keys/workflows-keys";
 
 export const useGetWorkflows = (appId: string) => {
   return useQuery({
-    queryKey: workflowKeys.all,
+    queryKey: [...workflowKeys.all, appId],
     queryFn: () => workflowService.getAll(appId),
   });
 };
