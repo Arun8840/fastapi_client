@@ -12,7 +12,7 @@ import PageCardSkeleton from "./pages-card-skeleton";
 
 
 const gridClassName =
-    "grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-4";
+    "grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4";
 
 const skeletonIds = ["1", "2", "3"];
 

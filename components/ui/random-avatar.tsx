@@ -8,21 +8,23 @@ import pixelArt from "@dicebear/styles/pixel-art.json";
 import shapeGrid from "@dicebear/styles/shape-grid.json";
 import shapes from "@dicebear/styles/shapes.json";
 import stack from "@dicebear/styles/stack.json";
+import glass from "@dicebear/styles/glass.json";
 import Image from "next/image";
 import { useMemo } from "react";
 
 interface RandomAvatarProps {
   value?: string;
   type?:
-    | "shape"
-    | "character"
-    | "pixelArt"
-    | "initials"
-    | "bottts"
-    | "lineFaces"
-    | "shapeGrid"
-    | "constellation"
-    | "stack";
+  | "shape"
+  | "character"
+  | "pixelArt"
+  | "initials"
+  | "bottts"
+  | "lineFaces"
+  | "shapeGrid"
+  | "constellation"
+  | "stack"
+  | "glass"
   size?: number;
   radius?: number;
 }
@@ -37,6 +39,7 @@ const avatarStyles = {
   shapeGrid: new Style(shapeGrid),
   constellation: new Style(constellation),
   stack: new Style(stack),
+  glass: new Style(glass),
 };
 
 export const RandomAvatar = ({

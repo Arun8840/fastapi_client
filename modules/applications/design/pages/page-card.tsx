@@ -2,13 +2,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
+  CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import type { PageResponse } from "@/types";
-import { DiagramFlowVertical, Layers } from "lucide-react";
+import { Layers, Route } from "lucide-react";
 
 const getLastUpdated = (value: string) => {
   return new Date(value).toLocaleDateString("en-US", {
@@ -38,12 +39,16 @@ export default function PageCard({
           </Badge>
         </CardTitle>
         <CardDescription>
-          <p className="line-clamp-2 text-sm text-muted-foreground">
+          <p className="line-clamp-1 text-sm text-muted-foreground">
             {page.description}
           </p>
         </CardDescription>
       </CardHeader>
-
+      <CardContent>
+        <Badge variant="secondary">
+          <Route className="text-primary" />: {page.path}
+        </Badge>
+      </CardContent>
       <CardFooter>
         <span className="text-xs text-muted-foreground">
           Edited {getLastUpdated(page.updated_at)}

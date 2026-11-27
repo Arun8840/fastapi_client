@@ -8,3 +8,10 @@ export const useGetWorkflows = (appId: string) => {
     queryFn: () => workflowService.getAll(appId),
   });
 };
+
+export const useGetWorkflowInfo = (workflowId: string) => {
+  return useQuery({
+    queryKey: workflowKeys.info(workflowId),
+    queryFn: () => workflowService.getInfo(workflowId),
+  });
+};

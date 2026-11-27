@@ -10,6 +10,13 @@ export const workflowService = {
     );
     return response?.data;
   },
+
+  getInfo: async (workflowId: string) => {
+    const response = await privateApi.get<ApiResponse<WorkflowResponse>>(
+      `${baseUrl}/info/${workflowId}`,
+    );
+    return response?.data;
+  },
   create: async (req: CreateWorkflowDTO) => {
     const response = await privateApi.post<ApiResponse>(
       `${baseUrl}/create`,

@@ -6,6 +6,7 @@ export interface PageResponse {
   id: string;
   created_at: string;
   updated_at: string;
+  path: string
 }
 
 export interface CreatePageDTO {

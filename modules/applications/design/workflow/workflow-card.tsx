@@ -7,9 +7,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { RandomAvatar } from "@/components/ui/random-avatar";
 import type { WorkflowResponse } from "@/types";
 import { DiagramFlowVertical } from "lucide-react";
+import Link from "next/link";
 
 const getLastUpdated = (value: string) => {
   return new Date(value).toLocaleDateString("en-US", {
@@ -24,8 +24,10 @@ export default function WorkflowCard({
 }: {
   workflow: WorkflowResponse;
 }) {
+
+  const navigation_url = `/application/${workflow?.app_id}/workflow/${workflow?.id}`
   return (
-    <Card className="flex h-full flex-col transition-shadow hover:shadow-md">
+    <Card className="flex h-full flex-col transition-shadow hover:shadow-md relative">
       <CardHeader className="pb-2">
         <CardTitle className="flex items-center gap-3">
           <Button variant={"secondary"} size={"icon-lg"} type="button">
@@ -50,6 +52,9 @@ export default function WorkflowCard({
           Edited {getLastUpdated(workflow.updated_at)}
         </span>
       </CardFooter>
+
+      {/* navigation link */}
+      <Link href={navigation_url} className="absolute inset-0" />
     </Card>
   );
 }

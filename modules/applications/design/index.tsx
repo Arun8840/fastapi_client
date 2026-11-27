@@ -6,7 +6,7 @@ import PagesRoot from './pages';
 
 export default function ApplicationDesignRoot({ appId }: { appId: string }) {
     return (
-        <section className='p-6 space-y-4'>
+        <section className='w-full lg:container p-6 lg:mx-auto space-y-4'>
             <ApplicationHeader />
             <Separator />
             <PagesRoot appId={appId} />
