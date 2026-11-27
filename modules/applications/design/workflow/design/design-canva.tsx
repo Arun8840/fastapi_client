@@ -16,6 +16,7 @@ import {
 import '@xyflow/react/style.css';
 import { WorkflowEdges, WorkflowNodes } from '@/types';
 import { edgeOptions, fitViewOptions, nodeTypes } from './canva-features';
+import DesignTool from './design-tool';
 
 
 interface CanvaSectionProps {
@@ -59,6 +60,7 @@ export default function CanvaSection({ nodes: steps, edges: edgesData }: CanvaSe
     <Background />
     <Controls />
    </ReactFlow>
+   <DesignTool />
   </div>
  );
 }
