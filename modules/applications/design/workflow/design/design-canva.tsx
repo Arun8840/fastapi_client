@@ -38,11 +38,11 @@ export default function CanvaSection() {
 
   const reactFlowNodes = useMemo<Node[]>(
     () =>
-      nodes.map((node) => ({
+      nodes.map((node, nodeIdx) => ({
         id: node.id,
         type: node.type,
         position: node.position,
-        data: node.data,
+        data: { ...node.data, order: nodeIdx + 1, total: nodes.length },
       })),
     [nodes],
   );
@@ -101,6 +101,8 @@ export default function CanvaSection() {
           <Controls />
         </ReactFlow>
       </Droppable>
+
+      {/* //* tool bar */}
       <DesignTool />
 
       <ModalDrawer

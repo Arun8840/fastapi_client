@@ -19,15 +19,16 @@ export default memo(
       const y = nativeEvent?.clientY ?? position.current.y;
       const flowPosition = screenToFlowPosition({ x, y });
 
+      const compType = source?.data?.type || "step";
+      const title = source?.data?.label || "Untitled";
       const req: CreateNodeRequest = {
         data: {
-          label: "Step",
+          label: title,
         },
         position: flowPosition,
-        type: "step",
+        type: compType,
         workflow_id: tempId,
       };
-
       addNode.mutate(req, {
         onSuccess() {
           toast.add({

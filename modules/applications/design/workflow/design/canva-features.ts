@@ -1,19 +1,18 @@
-import { FitViewOptions } from "@xyflow/react";
-import stepNode from "../nodes/step-node";
-
+import type { FitViewOptions } from "@xyflow/react";
+import { pageNode, stepNode, tableNode } from "../nodes";
 
 export const edgeOptions = {
- animated: true,
-
-}
+  animated: true,
+};
 
 export const fitViewOptions: FitViewOptions = {
- padding: '5%',
- minZoom: 0.1,
- maxZoom: 1,
-
+  padding: "5%",
+  minZoom: 0.1,
+  maxZoom: 1,
 };
 
 export const nodeTypes = {
- step: stepNode
-}
+  step: stepNode,
+  page: pageNode,
+  table: tableNode,
+};

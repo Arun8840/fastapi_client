@@ -1,73 +1,82 @@
-import { Handle, type Node, type NodeProps, Position } from "@xyflow/react";
+import { type Node, type NodeProps, Position } from "@xyflow/react";
+import { Mail, UsersRound } from "lucide-react";
+import type React from "react";
 import { memo } from "react";
-import ActionGroup, {
-  type ActionGroupOptionTypes,
-} from "@/components/ui/action-group";
-import { Card, CardHeader, CardTitle } from "@/components/ui/card";
-import { RandomAvatar } from "@/components/ui/random-avatar";
-import { useWorkflowMutations } from "@/service/mutations";
-import { useWorkflowStore } from "@/stores/workflow";
+import { Badge } from "@/components/ui/badge";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import type { EdgesOptions } from "../types";
+import NodeWrapper from "./node-wrapper";
 
-type StepData = { label?: string; kind?: string };
+type StepData = { label?: string; kind?: string; order: number };
 type StepNode = Node<StepData, "step">;
 
+function WithToolTip({
+  children,
+  title,
+}: {
+  children: React.ReactElement;
+  title: string;
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger render={children} />
+      <TooltipContent>{title ?? "Untitled"}</TooltipContent>
+    </Tooltip>
+  );
+}
+
 export default memo(({ data, id }: NodeProps<StepNode>) => {
-  const { removeNode } = useWorkflowMutations();
-  const selectedId = useWorkflowStore((s) => s.setSelectedId);
+  const isNotFirst = data?.order !== 1;
 
-  const handleRemoveNode = () => {
-    removeNode.mutate(id);
-  };
-
-  const handleModify = () => {
-    selectedId?.(id);
-  };
-
-  const actions: ActionGroupOptionTypes[] = [
+  const edgeHandlers: EdgesOptions[] = [
+    ...(isNotFirst
+      ? [
+          {
+            type: "target" as const,
+            position: Position.Top,
+            id: `${id}_target_top`,
+            className: "bg-green-500! border-green-600! size-2.5!",
+          },
+          {
+            type: "source" as const,
+            position: Position.Right,
+            id: `${id}_source_right`,
+            className: "bg-amber-200! border-amber-400! size-fit! p-1!",
+          },
+        ]
+      : []),
     {
-      label: "Modify",
-      icon: "Pencil",
-      trigger: handleModify,
-      url: null,
-    },
-    {
-      label: "Delete",
-      icon: "Trash",
-      trigger: handleRemoveNode,
-      url: null,
-      variant: "destructive",
+      type: "source" as const,
+      position: Position.Bottom,
+      id: `${id}_source_bottom`,
+      className: "bg-green-500! border-green-600! size-2.5!",
     },
   ];
+
   return (
-    <div
-      data-pending={removeNode.isPending}
-      className="data-[pending=true]:pointer-events-none data-[pending=true]:opacity-50 transition-opacity "
+    <NodeWrapper
+      id={id}
+      order={data?.order || 0}
+      label={data?.label || ""}
+      edgeHandlers={edgeHandlers}
     >
-      <Handle
-        type="target"
-        position={Position.Top}
-        onConnect={(params) => console.log("handle onConnect", params)}
-        isConnectable={true}
-        className="bg-green-500! border-green-600! rounded! size-2.5!"
-      />
-      <Card className="w-full min-w-80">
-        <CardHeader className="flex items-center justify-between">
-          <CardTitle className="flex items-center gap-2">
-            <div className="border size-fit rounded-full">
-              <RandomAvatar value={id} type="glass" size={25} radius={50} />
-            </div>
-            <h1 className="flex-1 line-clamp-2">
-              {data?.label || "Untitled Step"}
-            </h1>
-          </CardTitle>
-          <ActionGroup actions={actions} className="nodrag" />
-        </CardHeader>
-      </Card>
-      <Handle
-        position={Position.Bottom}
-        type="source"
-        className="bg-green-500! border-green-600! rounded! size-2.5!"
-      />
-    </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <WithToolTip title="Attached Roles">
+          <Badge variant={"secondary"} size={"lg"} className="nodrag">
+            <UsersRound />
+          </Badge>
+        </WithToolTip>
+
+        <WithToolTip title="Send Mail Notifications">
+          <Badge variant={"secondary"} size={"lg"} className="nodrag">
+            <Mail />
+          </Badge>
+        </WithToolTip>
+      </div>
+    </NodeWrapper>
   );
 });

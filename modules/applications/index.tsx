@@ -7,10 +7,8 @@ import LoadingState from "@/components/ui/loading-state";
 
 import { useDrawerState } from "@/hooks/use-drawer-state";
 import { useGetApplications } from "@/service/query";
-import ApplicationForm from "./create";
 import ApplicationCard from "./application-card";
-
-
+import ApplicationForm from "./create";
 
 export default function ApplicationsRoot() {
   const { data, isLoading, isError, error } = useGetApplications();
@@ -47,7 +45,7 @@ export default function ApplicationsRoot() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(350px,1fr))] gap-4">
           {renderCards}
         </div>
       </div>
