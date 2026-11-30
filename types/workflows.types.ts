@@ -35,3 +35,11 @@ export interface CreateWorkflowDTO {
   status?: "draft" | "published";
   app_id: string;
 }
+
+
+export interface CreateNodeRequest {
+  workflow_id: string,
+  data: Record<string, string>
+  position: Record<string, number>
+  type: StepTypes
+}

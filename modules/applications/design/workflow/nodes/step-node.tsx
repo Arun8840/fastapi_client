@@ -4,8 +4,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, FieldContent, FieldLabel } from '@/components/ui/field';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { RandomAvatar } from '@/components/ui/random-avatar';
-import ActionGroup from '@/components/ui/action-group';
+import ActionGroup, { ActionGroupOptionTypes } from '@/components/ui/action-group';
 import { Pencil } from 'lucide-react';
+import { useWorkflowStore } from '@/stores/workflow';
+import { useWorkflowMutations } from '@/service/mutations';
 
 
 
@@ -17,16 +19,35 @@ type StepNode = Node<StepData, "step">;
 
 export default memo(({ data, id, isConnectable, type, }: NodeProps<StepNode>) => {
 
-    const actions = [
+    const { removeNode } = useWorkflowMutations()
+    const deleteNode = useWorkflowStore((s) => s.onRemoveNode)
+
+
+    const handleRemoveNode = () => {
+        removeNode.mutate(id, {
+            onSuccess(data) {
+                console.log(data)
+            },
+        })
+    }
+
+    const actions: ActionGroupOptionTypes[] = [
         {
             label: "Modify",
-            icon: "Pencil" as const,
+            icon: "Pencil",
             trigger: () => console.log("hello"),
             url: null
+        },
+        {
+            label: "Delete",
+            icon: "Trash",
+            trigger: handleRemoveNode,
+            url: null,
+            variant: 'destructive'
         }
     ]
     return (
-        <div>
+        <div data-pending={removeNode.isPending} className='data-[pending=true]:pointer-events-none data-[pending=true]:opacity-50 transition-opacity '>
             <Handle
                 type="target"
                 position={Position.Top}

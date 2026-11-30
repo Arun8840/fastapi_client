@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { CreateWorkflowDTO } from "@/types";
+import type { CreateNodeRequest, CreateWorkflowDTO } from "@/types";
 import { workflowService } from "../controller/workflow.service";
 import { workflowKeys } from "../keys/workflows-keys";
 
@@ -22,5 +22,22 @@ export const useWorkflowMutations = () => {
     },
   });
 
-  return { create, remove };
+
+  const addNode = useMutation({
+    mutationKey: workflowKeys.addNode,
+    mutationFn: (req: CreateNodeRequest) => workflowService.addNode(req),
+    onSuccess() {
+      queryClient.invalidateQueries({ queryKey: workflowKeys.all });
+    },
+  });
+
+  const removeNode = useMutation({
+    mutationKey: workflowKeys.removeNode,
+    mutationFn: (nodeId: string) => workflowService.removeNode(nodeId),
+    onSuccess() {
+      queryClient.invalidateQueries({ queryKey: workflowKeys.all });
+    },
+  });
+
+  return { create, remove, addNode, removeNode };
 };

@@ -8,15 +8,16 @@ import { cn } from 'cn'
 
 type LucideIconName = keyof typeof icons;
 
-type optionTypes = {
+export type ActionGroupOptionTypes = {
     label: string,
     icon?: LucideIconName,
     trigger: () => void,
     url?: string | null
+    variant?: 'default' | 'destructive'
 }
 
 interface ActionGroupProps {
-    actions: optionTypes[]
+    actions: ActionGroupOptionTypes[]
     className?: string
 }
 
@@ -39,6 +40,7 @@ export default memo(({ actions, className }: ActionGroupProps) => {
                             key={`${action?.label}_${actionIdx}`}
                             onClick={() => action?.trigger?.()}
                             render={action?.url ? <Link href={action?.url} /> : undefined}
+                            variant={action?.variant || "default"}
                         >
                             {Icon && <Icon />} {action.label}
                         </DropdownMenuItem>

@@ -1,4 +1,4 @@
-import type { ApiResponse, CreateWorkflowDTO, WorkflowResponse } from "@/types";
+import type { ApiResponse, CreateNodeRequest, CreateWorkflowDTO, WorkflowNodes, WorkflowResponse } from "@/types";
 import { privateApi } from "./api-client";
 
 const baseUrl = "/workflows";
@@ -27,6 +27,22 @@ export const workflowService = {
   remove: async (workflowId: string) => {
     const response = await privateApi.delete<ApiResponse>(
       `${baseUrl}/${workflowId}`,
+    );
+    return response?.data;
+  },
+
+
+  // for nodes
+  addNode: async (req: CreateNodeRequest) => {
+    const response = await privateApi.post<ApiResponse<WorkflowNodes>>(
+      `${baseUrl}/create-node`,
+      req,
+    );
+    return response?.data;
+  },
+  removeNode: async (nodeId: string) => {
+    const response = await privateApi.delete<ApiResponse<WorkflowNodes>>(
+      `${baseUrl}/remove-node/${nodeId}`,
     );
     return response?.data;
   },
