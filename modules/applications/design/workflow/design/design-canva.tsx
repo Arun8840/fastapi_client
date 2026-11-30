@@ -14,19 +14,24 @@ import {
 import { useEffect, useMemo } from "react";
 import "@xyflow/react/style.css";
 import Droppable from "@/components/ui/dnd-components/droppable";
+import { ModalDrawer } from "@/components/ui/drawer/index";
+import { useWorkflowMutations } from "@/service/mutations";
 import { useWorkflowStore } from "@/stores/workflow";
 import type { WorkflowEdges, WorkflowNodes } from "@/types";
 import { edgeOptions, fitViewOptions, nodeTypes } from "./canva-features";
 import DesignTool from "./design-tool";
+import NodeConfig from "./node-config";
 
 const EMPTY_NODES: WorkflowNodes[] = [];
 const EMPTY_EDGES: WorkflowEdges[] = [];
 
 export default function CanvaSection() {
+  const { createEdge } = useWorkflowMutations();
+  const selectedItem = useWorkflowStore((state) => state.selectedItem);
+  const setSelectedId = useWorkflowStore((state) => state.setSelectedId);
   const storedNodes = useWorkflowStore((state) => state.workflow?.nodes);
   const storedEdges = useWorkflowStore((state) => state.workflow?.edges);
   const workflowId = useWorkflowStore((state) => state.workflow?.id);
-  const addEdgeToStore = useWorkflowStore((state) => state.addEdge);
 
   const nodes = storedNodes ?? EMPTY_NODES;
   const edges = storedEdges ?? EMPTY_EDGES;
@@ -65,17 +70,17 @@ export default function CanvaSection() {
   const onConnect: OnConnect = useMemo(
     () => (connection) => {
       setFlowEdges((current) => addEdge(connection, current));
-      if (!workflowId) return;
-      addEdgeToStore({
-        id: crypto.randomUUID(),
-        workflow_id: workflowId,
+      if (!workflowId || !connection?.source || !connection?.target) return;
+
+      createEdge.mutate({
         data: {},
-        type: "step",
         source: connection.source,
         target: connection.target,
+        type: "custom-edge",
+        workflow_id: workflowId,
       });
     },
-    [addEdgeToStore, setFlowEdges, workflowId],
+    [createEdge.mutate, setFlowEdges, workflowId],
   );
 
   return (
@@ -97,6 +102,17 @@ export default function CanvaSection() {
         </ReactFlow>
       </Droppable>
       <DesignTool />
+
+      <ModalDrawer
+        open={!!selectedItem}
+        setOpen={(open) => {
+          if (!open) setSelectedId(null);
+        }}
+        title="Node configuration"
+        description="Update the selected workflow step"
+      >
+        <NodeConfig close={() => setSelectedId(null)} config={selectedItem} />
+      </ModalDrawer>
     </div>
   );
 }

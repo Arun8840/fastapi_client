@@ -6,22 +6,28 @@ import ActionGroup, {
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { RandomAvatar } from "@/components/ui/random-avatar";
 import { useWorkflowMutations } from "@/service/mutations";
+import { useWorkflowStore } from "@/stores/workflow";
 
 type StepData = { label?: string; kind?: string };
 type StepNode = Node<StepData, "step">;
 
 export default memo(({ data, id }: NodeProps<StepNode>) => {
   const { removeNode } = useWorkflowMutations();
+  const selectedId = useWorkflowStore((s) => s.setSelectedId);
 
   const handleRemoveNode = () => {
     removeNode.mutate(id);
+  };
+
+  const handleModify = () => {
+    selectedId?.(id);
   };
 
   const actions: ActionGroupOptionTypes[] = [
     {
       label: "Modify",
       icon: "Pencil",
-      trigger: () => console.log("hello"),
+      trigger: handleModify,
       url: null,
     },
     {

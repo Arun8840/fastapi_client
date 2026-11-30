@@ -12,7 +12,7 @@ export interface WorkflowEdges {
   id: string;
   workflow_id: string;
   data: Record<string, string>;
-  type: StepTypes;
+  type: string;
   source: string;
   target: string;
 }
@@ -42,3 +42,5 @@ export interface CreateNodeRequest {
   position: { x: number; y: number };
   type: StepTypes;
 }
+
+export type CreateEdgeType = Omit<WorkflowEdges, "id">;
