@@ -1,9 +1,10 @@
 export const workflowKeys = {
-  all: ["workflows"],
-  info: (workflowId: string) => ["workflows", workflowId],
-  create: ["workflows-create"],
-  remove: ["workflows-remove"],
-
-  addNode: ["add-node"],
-  removeNode: ["remove-node"],
+  all: ["workflows"] as const,
+  lists: (appId: string) => [...workflowKeys.all, "list", appId] as const,
+  info: (workflowId: string) =>
+    [...workflowKeys.all, "info", workflowId] as const,
+  create: ["workflows-create"] as const,
+  remove: ["workflows-remove"] as const,
+  addNode: ["add-node"] as const,
+  removeNode: ["remove-node"] as const,
 };

@@ -1,4 +1,10 @@
-import type { ApiResponse, CreateNodeRequest, CreateWorkflowDTO, WorkflowNodes, WorkflowResponse } from "@/types";
+import type {
+  ApiResponse,
+  CreateNodeRequest,
+  CreateWorkflowDTO,
+  WorkflowNodes,
+  WorkflowResponse,
+} from "@/types";
 import { privateApi } from "./api-client";
 
 const baseUrl = "/workflows";
@@ -11,9 +17,10 @@ export const workflowService = {
     return response?.data;
   },
 
-  getInfo: async (workflowId: string) => {
+  getInfo: async (workflowId: string, headers?: Record<string, string>) => {
     const response = await privateApi.get<ApiResponse<WorkflowResponse>>(
       `${baseUrl}/info/${workflowId}`,
+      { headers },
     );
     return response?.data;
   },
@@ -30,7 +37,6 @@ export const workflowService = {
     );
     return response?.data;
   },
-
 
   // for nodes
   addNode: async (req: CreateNodeRequest) => {

@@ -1,14 +1,14 @@
-import type { WorkflowResponse } from "@/types";
+import type { WorkflowEdges, WorkflowNodes, WorkflowResponse } from "@/types";
 
 export type WorkflowData = {
   workflow: WorkflowResponse | null;
 };
 
 export type WorkflowMutations = {
-  onCreateNode: () => void;
-  onRemoveNode: () => void;
-  onCreateEdges: () => void;
-  onRemoveEdges: () => void;
+  hydrateWorkflow: (workflow: WorkflowResponse) => void;
+  addNode: (node: WorkflowNodes) => void;
+  removeNode: (nodeId: string) => void;
+  addEdge: (edge: WorkflowEdges) => void;
 };
 
 export type WorkflowState = WorkflowData & WorkflowMutations;

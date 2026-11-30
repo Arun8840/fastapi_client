@@ -3,6 +3,7 @@ import { useReactFlow } from "@xyflow/react";
 import { memo } from "react";
 import { useWorkflowMutations } from "@/service/mutations";
 import type { CreateNodeRequest } from "@/types";
+import { toast } from "../toast";
 
 export default memo(
   ({ children, tempId }: { children: React.ReactNode; tempId: string }) => {
@@ -28,8 +29,17 @@ export default memo(
       };
 
       addNode.mutate(req, {
-        onSuccess(data) {
-          console.log(data);
+        onSuccess() {
+          toast.add({
+            type: "success",
+            description: "Node created successfully",
+          });
+        },
+        onError(error) {
+          toast.add({
+            type: "error",
+            description: error?.message,
+          });
         },
       });
     };
