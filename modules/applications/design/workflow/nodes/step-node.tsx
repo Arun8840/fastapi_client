@@ -1,5 +1,5 @@
 import { type Node, type NodeProps, Position } from "@xyflow/react";
-import { Mail, UsersRound } from "lucide-react";
+import { Mail, UsersRound, WavesLadder } from "lucide-react";
 import type React from "react";
 import { memo } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -8,11 +8,10 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import type { EdgesOptions } from "../types";
+import type { EdgesOptions, NodeDataProps } from "../types";
 import NodeWrapper from "./node-wrapper";
 
-type StepData = { label?: string; kind?: string; order: number };
-type StepNode = Node<StepData, "step">;
+type StepNode = Node<NodeDataProps, "step">;
 
 function WithToolTip({
   children,
@@ -35,19 +34,19 @@ export default memo(({ data, id }: NodeProps<StepNode>) => {
   const edgeHandlers: EdgesOptions[] = [
     ...(isNotFirst
       ? [
-          {
-            type: "target" as const,
-            position: Position.Top,
-            id: `${id}_target_top`,
-            className: "bg-green-500! border-green-600! size-2.5!",
-          },
-          {
-            type: "source" as const,
-            position: Position.Right,
-            id: `${id}_source_right_page`,
-            className: "bg-amber-200! border-amber-400! size-fit! p-1!",
-          },
-        ]
+        {
+          type: "target" as const,
+          position: Position.Top,
+          id: `${id}_target_top`,
+          className: "bg-green-500! border-green-600! size-2.5!",
+        },
+        {
+          type: "source" as const,
+          position: Position.Right,
+          id: `${id}_source_right_page`,
+          className: "bg-amber-200! border-amber-400! size-fit! p-1!",
+        },
+      ]
       : []),
     {
       type: "source" as const,
@@ -60,8 +59,10 @@ export default memo(({ data, id }: NodeProps<StepNode>) => {
   return (
     <NodeWrapper
       id={id}
-      order={data?.order || 0}
-      label={data?.label || ""}
+      header={<div className="flex items-center gap-2">
+        <WavesLadder className="text-green-300 size-5" />
+        <h1 className="text-lg">{data?.label || "Untitled"}</h1>
+      </div>}
       edgeHandlers={edgeHandlers}
     >
       <div className="flex flex-wrap items-center gap-2">

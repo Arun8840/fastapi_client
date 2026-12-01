@@ -10,15 +10,15 @@ import type { NodeWrapperProps } from "../types";
 
 export default function NodeWrapper({
   id,
-  order,
-  label,
+  header,
   children,
   edgeHandlers,
+  isPending = false
 }: NodeWrapperProps) {
   const { removeNode } = useWorkflowMutations();
   const selectedId = useWorkflowStore((s) => s.setSelectedId);
 
-  const isNotFirst = order !== 1;
+  const isProcessing = removeNode.isPending || isPending
 
   const handleRemoveNode = () => {
     removeNode.mutate(id);
@@ -50,7 +50,7 @@ export default function NodeWrapper({
   ];
   return (
     <div
-      data-pending={removeNode.isPending}
+      data-pending={isProcessing}
       className="data-[pending=true]:pointer-events-none data-[pending=true]:opacity-50 transition-opacity group/step "
     >
       {edgeHandlers?.map((edgeHandler) => (
@@ -71,9 +71,9 @@ export default function NodeWrapper({
       <Card className="w-full min-w-80 hover:shadow-lg transition-shadow">
         <CardHeader className="flex items-center justify-between">
           <CardTitle>
-            <h1 className="flex-1 line-clamp-2">
-              {order || 0} . {label || "Untitled Step"}
-            </h1>
+            {header || <h1 className="flex-1 line-clamp-2">
+              {"Untitled Step"}
+            </h1>}
           </CardTitle>
           <div className="opacity-0 group-hover/step:opacity-100 transition-opacity ">
             <ActionGroup actions={actions} className="nodrag" />
@@ -81,7 +81,7 @@ export default function NodeWrapper({
         </CardHeader>
 
         {/* //* table,pages */}
-        {isNotFirst && <CardContent>{children}</CardContent>}
+        <CardContent>{children}</CardContent>
       </Card>
     </div>
   );

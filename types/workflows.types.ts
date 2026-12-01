@@ -1,8 +1,11 @@
-export type StepTypes = "step" | "input" | "output" | "data";
+export type StepTypes = "step" | "data" | "page" | "table";
 
 export interface WorkflowNodes {
   id: string;
   workflow_id: string;
+  page_id: string;
+  component_id: string;
+  table_id: string
   data: Record<string, string>;
   position: { x: number; y: number };
   type: StepTypes;

@@ -7,6 +7,7 @@ export interface PageResponse {
   created_at: string;
   updated_at: string;
   path: string;
+  components?: ComponentResponse[];
 }
 
 export interface CreatePageDTO {

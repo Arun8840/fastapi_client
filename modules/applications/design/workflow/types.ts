@@ -11,9 +11,21 @@ export type EdgesOptions = {
 };
 
 export interface NodeWrapperProps {
-  order: number;
   id: string;
-  label: string;
+  header: ReactNode;
   children?: ReactNode;
   edgeHandlers?: EdgesOptions[];
+  isPending?: boolean;
 }
+
+
+export type NodeDataProps = {
+  label?: string;
+  kind?: string;
+  order: number;
+  workflowId: string,
+  appId: string
+  pageId: string,
+  tableId: string
+  componentId: string
+};

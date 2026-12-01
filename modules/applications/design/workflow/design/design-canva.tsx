@@ -54,19 +54,60 @@ export default function CanvaSection() {
   const storedNodes = useWorkflowStore((state) => state.workflow?.nodes);
   const storedEdges = useWorkflowStore((state) => state.workflow?.edges);
   const workflowId = useWorkflowStore((state) => state.workflow?.id);
+  const appId = useWorkflowStore((state) => state.workflow?.app_id);
 
   const nodes = storedNodes ?? EMPTY_NODES;
   const edges = storedEdges ?? EMPTY_EDGES;
 
+  const nodeById = useMemo(() => {
+    const map = new Map<string, WorkflowNodes>();
+    for (const node of nodes) {
+      map.set(node.id, node);
+    }
+    return map;
+  }, [nodes]);
+
+  // Maps target table node id -> page_id from its connected page node
+  const connectedPageIdByTableId = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const edge of edges) {
+      const sourceNode = nodeById.get(edge.source);
+      const targetNode = nodeById.get(edge.target);
+      if (
+        sourceNode?.type === "page" &&
+        targetNode?.type === "table" &&
+        sourceNode.page_id
+      ) {
+        map.set(edge.target, sourceNode.page_id);
+      }
+    }
+    return map;
+  }, [edges, nodeById]);
+
   const reactFlowNodes = useMemo<Node[]>(
     () =>
-      nodes.map((node, nodeIdx) => ({
-        id: node.id,
-        type: node.type,
-        position: node.position,
-        data: { ...node.data, order: nodeIdx + 1, total: nodes.length },
-      })),
-    [nodes],
+      nodes.map((node, nodeIdx) => {
+        const resolvedPageId =
+          node.type === "table"
+            ? (connectedPageIdByTableId.get(node.id) ?? node.page_id ?? null)
+            : (node.page_id ?? null);
+
+        return {
+          id: node.id,
+          type: node.type,
+          position: node.position,
+          data: {
+            ...node.data,
+            order: nodeIdx + 1,
+            workflowId,
+            appId,
+            pageId: resolvedPageId,
+            componentId: node.component_id ?? null,
+            tableId: node.table_id ?? null,
+          },
+        };
+      }),
+    [nodes, connectedPageIdByTableId, workflowId, appId],
   );
 
   const reactFlowEdges = useMemo<Edge[]>(
@@ -87,14 +128,22 @@ export default function CanvaSection() {
   const [flowEdges, setFlowEdges, onEdgesChange] =
     useEdgesState(reactFlowEdges);
 
+  const flowNodeById = useMemo(() => {
+    const map = new Map<string, Node>();
+    for (const node of flowNodes) {
+      map.set(node.id, node);
+    }
+    return map;
+  }, [flowNodes]);
+
   const isValidConnection = useCallback(
     (connection: Edge | Connection) => {
       const { source, target, sourceHandle, targetHandle } = connection;
 
       if (!source || !target || source === target) return false;
 
-      const sourceNode = flowNodes.find((node) => node.id === source);
-      const targetNode = flowNodes.find((node) => node.id === target);
+      const sourceNode = flowNodeById.get(source);
+      const targetNode = flowNodeById.get(target);
 
       if (!sourceNode?.type || !targetNode?.type) return false;
 
@@ -118,16 +167,38 @@ export default function CanvaSection() {
 
       return !isDuplicate;
     },
-    [flowNodes, flowEdges],
+    [flowNodeById, flowEdges],
   );
 
   useEffect(() => setFlowNodes(reactFlowNodes), [reactFlowNodes, setFlowNodes]);
   useEffect(() => setFlowEdges(reactFlowEdges), [reactFlowEdges, setFlowEdges]);
 
-  const onConnect: OnConnect = useMemo(
-    () => (connection) => {
+  const onConnect: OnConnect = useCallback(
+    (connection) => {
       setFlowEdges((current) => addEdge(connection, current));
-      if (!workflowId || !connection?.source || !connection?.target) return;
+
+      if (!connection.source || !connection.target) return;
+
+      const sourceNode = flowNodeById.get(connection.source);
+      const targetNode = flowNodeById.get(connection.target);
+
+      // Immediately propagate pageId to connected table node in local flow state
+      if (sourceNode?.type === "page" && targetNode?.type === "table") {
+        const nextPageId =
+          (sourceNode.data?.pageId as string | null | undefined) ?? null;
+
+        if (nextPageId) {
+          setFlowNodes((current) =>
+            current.map((n) =>
+              n.id === connection.target
+                ? { ...n, data: { ...n.data, pageId: nextPageId } }
+                : n,
+            ),
+          );
+        }
+      }
+
+      if (!workflowId) return;
 
       createEdge.mutate({
         source: connection.source,
@@ -135,10 +206,12 @@ export default function CanvaSection() {
         type: "custom-edge",
         workflow_id: workflowId,
         data: {},
-        style: {},
+        style: {
+          stroke: "#FFFADC",
+        },
       });
     },
-    [createEdge.mutate, setFlowEdges, workflowId],
+    [createEdge, flowNodeById, setFlowEdges, setFlowNodes, workflowId],
   );
 
   return (
