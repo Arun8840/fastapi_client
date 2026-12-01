@@ -20,16 +20,17 @@ export default memo(({ data, id }: NodeProps<PageNode>) => {
     {
       type: "target" as const,
       position: Position.Left,
-      id: `${id}_target_left`,
+      id: `${id}_target_left_page`,
       className: "bg-amber-200! border-amber-400!",
     },
     {
       type: "source" as const,
       position: Position.Right,
-      id: `${id}_source_right`,
+      id: `${id}_source_right_table`,
       className: "bg-pink-200! border-pink-400!",
     },
   ];
+
   return (
     <NodeWrapper
       edgeHandlers={edgeHandlers}

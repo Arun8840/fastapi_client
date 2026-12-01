@@ -3,6 +3,7 @@
 import {
   addEdge,
   Background,
+  type Connection,
   Controls,
   type Edge,
   type Node,
@@ -11,7 +12,7 @@ import {
   useEdgesState,
   useNodesState,
 } from "@xyflow/react";
-import { useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import "@xyflow/react/style.css";
 import Droppable from "@/components/ui/dnd-components/droppable";
 import { ModalDrawer } from "@/components/ui/drawer/index";
@@ -24,6 +25,27 @@ import NodeConfig from "./node-config";
 
 const EMPTY_NODES: WorkflowNodes[] = [];
 const EMPTY_EDGES: WorkflowEdges[] = [];
+
+const CONNECTION_RULES = [
+  {
+    sourceType: "step",
+    sourceHandle: "_source_right_page",
+    targetType: "page",
+    targetHandle: "_target_left_page",
+  },
+  {
+    sourceType: "page",
+    sourceHandle: "_source_right_table",
+    targetType: "table",
+    targetHandle: "_target_left_page",
+  },
+  {
+    sourceType: "step",
+    sourceHandle: "_source_bottom",
+    targetType: "step",
+    targetHandle: "_target_top",
+  },
+] as const;
 
 export default function CanvaSection() {
   const { createEdge } = useWorkflowMutations();
@@ -55,6 +77,7 @@ export default function CanvaSection() {
         target: edge.target,
         type: edge.type,
         data: edge.data,
+        style: edge.style,
       })),
     [edges],
   );
@@ -63,6 +86,40 @@ export default function CanvaSection() {
     useNodesState(reactFlowNodes);
   const [flowEdges, setFlowEdges, onEdgesChange] =
     useEdgesState(reactFlowEdges);
+
+  const isValidConnection = useCallback(
+    (connection: Edge | Connection) => {
+      const { source, target, sourceHandle, targetHandle } = connection;
+
+      if (!source || !target || source === target) return false;
+
+      const sourceNode = flowNodes.find((node) => node.id === source);
+      const targetNode = flowNodes.find((node) => node.id === target);
+
+      if (!sourceNode?.type || !targetNode?.type) return false;
+
+      const isAllowed = CONNECTION_RULES.some(
+        (rule) =>
+          sourceNode.type === rule.sourceType &&
+          targetNode.type === rule.targetType &&
+          sourceHandle?.endsWith(rule.sourceHandle) &&
+          targetHandle?.endsWith(rule.targetHandle),
+      );
+
+      if (!isAllowed) return false;
+
+      const isDuplicate = flowEdges.some(
+        (edge) =>
+          edge.source === source &&
+          edge.target === target &&
+          (!edge.sourceHandle || edge.sourceHandle === sourceHandle) &&
+          (!edge.targetHandle || edge.targetHandle === targetHandle),
+      );
+
+      return !isDuplicate;
+    },
+    [flowNodes, flowEdges],
+  );
 
   useEffect(() => setFlowNodes(reactFlowNodes), [reactFlowNodes, setFlowNodes]);
   useEffect(() => setFlowEdges(reactFlowEdges), [reactFlowEdges, setFlowEdges]);
@@ -73,11 +130,12 @@ export default function CanvaSection() {
       if (!workflowId || !connection?.source || !connection?.target) return;
 
       createEdge.mutate({
-        data: {},
         source: connection.source,
         target: connection.target,
         type: "custom-edge",
         workflow_id: workflowId,
+        data: {},
+        style: {},
       });
     },
     [createEdge.mutate, setFlowEdges, workflowId],
@@ -96,6 +154,7 @@ export default function CanvaSection() {
           fitViewOptions={fitViewOptions}
           defaultEdgeOptions={edgeOptions}
           nodeTypes={nodeTypes}
+          isValidConnection={isValidConnection}
         >
           <Background />
           <Controls />

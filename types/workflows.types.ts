@@ -11,10 +11,11 @@ export interface WorkflowNodes {
 export interface WorkflowEdges {
   id: string;
   workflow_id: string;
-  data: Record<string, string>;
   type: string;
   source: string;
   target: string;
+  data: Record<string, string>;
+  style: Record<string, string>;
 }
 
 export interface WorkflowResponse {

@@ -44,7 +44,7 @@ export default memo(({ data, id }: NodeProps<StepNode>) => {
           {
             type: "source" as const,
             position: Position.Right,
-            id: `${id}_source_right`,
+            id: `${id}_source_right_page`,
             className: "bg-amber-200! border-amber-400! size-fit! p-1!",
           },
         ]

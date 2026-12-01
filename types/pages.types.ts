@@ -6,7 +6,7 @@ export interface PageResponse {
   id: string;
   created_at: string;
   updated_at: string;
-  path: string
+  path: string;
 }
 
 export interface CreatePageDTO {
@@ -14,4 +14,23 @@ export interface CreatePageDTO {
   description?: string;
   status?: "draft" | "published";
   app_id: string;
+}
+
+export interface ComponentResponse {
+  id: string;
+  name: string;
+  componentType: string;
+  subComponentType: string;
+  variableName: string;
+  containerId: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateComponentDTO {
+  containerId: string;
+  name: string;
+  componentType: string;
+  subComponentType: string;
+  variableName: string;
 }

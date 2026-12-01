@@ -20,7 +20,7 @@ export default memo(({ data, id }: NodeProps<PageNode>) => {
     {
       type: "target" as const,
       position: Position.Left,
-      id: `${id}_target_left`,
+      id: `${id}_target_left_page`,
       className: "bg-pink-200! border-pink-400! size-fit! p-1!",
     },
   ];
