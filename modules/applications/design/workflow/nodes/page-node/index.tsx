@@ -45,7 +45,7 @@ function PageSelector({ appId, onPageChange, defaultValue = null }: PageSelector
    }
 
    return <Field>
-      <FieldLabel>Page</FieldLabel>
+      <FieldLabel>Attached Page</FieldLabel>
       <Select
          value={selectedPageId}
          onValueChange={handlePageChange}
@@ -96,7 +96,7 @@ export default memo(({ data, id, type, positionAbsoluteX, positionAbsoluteY }: N
          type: "source" as const,
          position: Position.Right,
          id: `${id}_source_right_table`,
-         className: "bg-pink-200! border-pink-400!",
+         className: "bg-primary! border-primary!",
       }
    ];
 

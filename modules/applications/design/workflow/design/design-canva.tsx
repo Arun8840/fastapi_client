@@ -203,11 +203,11 @@ export default function CanvaSection() {
       createEdge.mutate({
         source: connection.source,
         target: connection.target,
-        type: "custom-edge",
+        type: "simplebezier",
         workflow_id: workflowId,
         data: {},
         style: {
-          stroke: "#FFFADC",
+          stroke: "#1B2CC1",
         },
       });
     },

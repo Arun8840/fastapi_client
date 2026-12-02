@@ -51,7 +51,7 @@ export default function NodeWrapper({
   return (
     <div
       data-pending={isProcessing}
-      className="data-[pending=true]:pointer-events-none data-[pending=true]:opacity-50 transition-opacity group/step "
+      className="data-[pending=true]:pointer-events-none data-[pending=true]:opacity-50 transition-opacity group/step min-w-md max-w-lg"
     >
       {edgeHandlers?.map((edgeHandler) => (
         <Handle

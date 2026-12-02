@@ -2,7 +2,7 @@ import type { FitViewOptions } from "@xyflow/react";
 import { pageNode, stepNode, tableNode } from "../nodes";
 
 export const edgeOptions = {
-  animated: true,
+  animated: false,
 };
 
 export const fitViewOptions: FitViewOptions = {

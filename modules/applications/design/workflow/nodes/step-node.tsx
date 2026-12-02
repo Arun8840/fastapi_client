@@ -40,7 +40,7 @@ export default memo(({ data, id }: NodeProps<StepNode>) => {
           id: `${id}_target_top`,
           className: "bg-green-500! border-green-600! size-2.5!",
         },
-        {
+        isNotFirst && {
           type: "source" as const,
           position: Position.Right,
           id: `${id}_source_right_page`,
@@ -61,7 +61,7 @@ export default memo(({ data, id }: NodeProps<StepNode>) => {
       id={id}
       header={<div className="flex items-center gap-2">
         <WavesLadder className="text-green-300 size-5" />
-        <h1 className="text-lg">{data?.label || "Untitled"}</h1>
+        <h1 className="text-lg">{data?.label || "Untitled"}{data?.order}</h1>
       </div>}
       edgeHandlers={edgeHandlers}
     >
