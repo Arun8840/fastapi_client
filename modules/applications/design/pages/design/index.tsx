@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import ErrorState from "@/components/ui/error-state";
 import LoadingState from "@/components/ui/loading-state";
 import { usePageStore } from "@/stores/pages";
@@ -14,12 +13,10 @@ interface Props {
 export default function PageDesignRoot({ pageId }: Props) {
   const { isLoading, isError, error } = usePageStoreHydrator(pageId);
   const components = usePageStore((state) => state.components);
-  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => setMounted(true), []);
 
-  if (isError && mounted) return <ErrorState message={error?.message} />;
-  if (!mounted || isLoading)
+  if (isError) return <ErrorState message={error?.message} />;
+  if (isLoading)
     return (
       <LoadingState className="flex flex-col gap-2">
         <p className="text-muted-foreground">
@@ -36,7 +33,7 @@ export default function PageDesignRoot({ pageId }: Props) {
         components?.map((comp) => {
           const RenderedComponent =
             ComponentRegistry?.[
-              comp.componentType as keyof typeof ComponentRegistry
+            comp.componentType as keyof typeof ComponentRegistry
             ];
           return <RenderedComponent key={comp.id} {...comp} />;
         })

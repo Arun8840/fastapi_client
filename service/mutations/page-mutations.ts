@@ -1,14 +1,20 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { usePageStore } from "@/stores/pages";
-import type { CreateComponentDTO, CreatePageDTO } from "@/types";
+import type { CreateChildDTO, CreateComponentDTO, CreatePageDTO } from "@/types";
 import { pageServices } from "../controller/pages.service";
 import { pageKeys } from "../keys/pages-keys";
+import { CreateFieldFormValues } from "@/modules/applications/design/pages/design/create-comp-schema";
 
 export const usePageMutations = () => {
   const queryClient = useQueryClient();
   const addComponentToStore = usePageStore((state) => state.addComponent);
   const removeComponentFromStore = usePageStore(
     (state) => state.removeComponent,
+  );
+
+  const addComponentChildToStore = usePageStore((state) => state.addChildToComponent);
+  const removeComponentChildFromStore = usePageStore(
+    (state) => state.removeChildFromComponent,
   );
 
   const create = useMutation({
@@ -44,5 +50,25 @@ export const usePageMutations = () => {
     },
   });
 
-  return { create, remove, addComponent, removeComponent };
+
+  // * for children
+
+  const add_children = useMutation({
+    mutationKey: pageKeys.add_children,
+    mutationFn: (req: CreateFieldFormValues) => pageServices.add_children(req),
+    onSuccess(response) {
+      if (response?.data) addComponentChildToStore(response.data);
+    },
+  });
+
+  const remove_children = useMutation({
+    mutationKey: pageKeys.remove_children,
+    mutationFn: (childId: string) => pageServices.remove_children(childId),
+    onSuccess(response) {
+      if (response?.data) removeComponentChildFromStore(response.data);
+    },
+  });
+
+
+  return { create, remove, addComponent, removeComponent, add_children, remove_children };
 };

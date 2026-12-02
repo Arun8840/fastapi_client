@@ -119,6 +119,7 @@ export default function CanvaSection() {
         type: edge.type,
         data: edge.data,
         style: edge.style,
+        animated: edge.animated
       })),
     [edges],
   );
@@ -209,6 +210,7 @@ export default function CanvaSection() {
         style: {
           stroke: "#1B2CC1",
         },
+        animated: false
       });
     },
     [createEdge, flowNodeById, setFlowEdges, setFlowNodes, workflowId],

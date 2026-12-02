@@ -19,6 +19,7 @@ export interface WorkflowEdges {
   target: string;
   data: Record<string, string>;
   style: Record<string, string>;
+  animated: boolean
 }
 
 export interface WorkflowResponse {

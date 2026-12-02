@@ -1,11 +1,14 @@
 import type {
   ApiResponse,
+  ComponentChildren,
   ComponentResponse,
+  CreateChildDTO,
   CreateComponentDTO,
   CreatePageDTO,
   PageResponse,
 } from "@/types";
 import { privateApi } from "./api-client";
+import { CreateFieldFormValues } from "@/modules/applications/design/pages/design/create-comp-schema";
 
 const page_management = "/pages";
 
@@ -39,7 +42,7 @@ export const pageServices = {
     headers?: Record<string, string>,
   ) => {
     const response = await privateApi.get<ApiResponse<ComponentResponse[]>>(
-      `${component_management}/get-component/${pageId}`,
+      `${component_management}/get-components/${pageId}`,
       { headers },
     );
     return response?.data;
@@ -54,7 +57,21 @@ export const pageServices = {
   },
   remove_component: async (componentId: string) => {
     const response = await privateApi.delete<ApiResponse<ComponentResponse>>(
-      `${component_management}/${componentId}`,
+      `${component_management}/remove/${componentId}`,
+    );
+    return response?.data;
+  },
+
+  add_children: async (req: CreateFieldFormValues) => {
+    const response = await privateApi.post<ApiResponse<ComponentChildren>>(
+      `${component_management}/create-children`,
+      req,
+    );
+    return response?.data;
+  },
+  remove_children: async (componentId: string) => {
+    const response = await privateApi.delete<ApiResponse<ComponentChildren>>(
+      `${component_management}/remove-children/${componentId}`,
     );
     return response?.data;
   },
