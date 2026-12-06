@@ -1,9 +1,11 @@
 import Avvvatars from "avvvatars-react";
 
 interface AvvatarsProps {
- value: string,
- type?: "character" | "shape"
+    value: string,
+    type?: "character" | "shape"
 }
 export default function Avvatars({ value, type = "shape" }: AvvatarsProps) {
- return <Avvvatars style={type} value={value} />;
+    return <div className="shrink-0">
+        <Avvvatars style={type} value={value} />
+    </div>
 }
