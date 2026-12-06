@@ -28,7 +28,7 @@ export default function SlidingWindow() {
 
   const maxSumOfWindow = (numbers: number[], size: number) => {
     let windowSum = 0
-    for (let i = 0;i < size;i++) {
+    for (let i = 0; i < size; i++) {
       windowSum += numbers[i]
     }
 
@@ -36,8 +36,7 @@ export default function SlidingWindow() {
     let bestStart = 0
     const steps: Step[] = [{ start: 0, end: size - 1, sum: windowSum }]
 
-    for (let i = size;i < numbers.length;i++) {
-      console.log(numbers[i], numbers[i - size])
+    for (let i = size; i < numbers.length; i++) {
       windowSum += numbers[i] - numbers[i - size]
 
       if (windowSum > maxSum) {
